@@ -9,11 +9,13 @@ bun run build:static
 
 The generated site is in `packages/web/dist-static/`. The static download includes only the compiled site and public assets, not project secrets or a server.
 
-## Deploy
+## Deploy automatically with GitHub Actions
 
-1. Unzip the static download and copy its **contents** into the root of a GitHub repository (or into its `docs/` folder). Keep `index.html`, `.nojekyll`, `assets/`, and `fonts/` together.
-2. In **Settings → Pages → Build and deployment**, set **Source** to **Deploy from a branch**. Pick your branch and `/(root)` or `/docs` to match step 1.
-3. Save. GitHub will show the site address on the Pages settings screen when deployment completes. Relative paths support both project sites and custom domains.
+1. In the GitHub repository, open **Settings → Pages → Build and deployment** and set **Source** to **GitHub Actions**. A repository admin only needs to do this once.
+2. Push changes to `main`. The **Deploy static site to GitHub Pages** workflow builds the Bun project and publishes only `packages/web/dist-static/`. Commit the source and public assets, not regenerated build files.
+3. For the first deployment after switching the source, open **Actions → Deploy static site to GitHub Pages → Run workflow**, select `main`, and run it. The deployment job reports the Pages URL.
+
+This workflow does not change the custom domain. Manage any custom domain separately under **Settings → Pages**.
 
 The contact form opens a draft in the visitor’s default email app; it does not send or collect messages. If no email app is configured, visitors can use the displayed institutional email address.
 
